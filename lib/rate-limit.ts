@@ -3,7 +3,7 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
 // Best-effort IP of the caller. On Vercel, x-forwarded-for is set by the edge;
 // locally it may be absent. Take the first hop (the client), ignore the proxy
 // chain after it.
-export function clientIp(request: Request): string {
+export function clientIp(request: { headers: Headers }): string {
   const xff = request.headers.get("x-forwarded-for");
   if (xff) return xff.split(",")[0].trim();
   return request.headers.get("x-real-ip") ?? "unknown";

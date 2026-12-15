@@ -7,11 +7,13 @@ export function LegalPage({
   updated,
   intro,
   sections,
+  links,
 }: {
   title: string;
   updated: string;
   intro: string;
   sections: LegalSection[];
+  links: { href: string; label: string }[];
 }) {
   return (
     <main className="mx-auto max-w-[760px] px-6 md:px-10 py-16">
@@ -37,10 +39,15 @@ export function LegalPage({
         <a href="mailto:hello@thecoopdao.xyz" className="text-accent underline">
           hello@thecoopdao.xyz
         </a>
-        . See also our{" "}
-        <Link href={title.startsWith("Terms") ? "/privacy" : "/terms"} className="text-accent underline">
-          {title.startsWith("Terms") ? "Privacy Policy" : "Terms of Service"}
-        </Link>
+        . See also:{" "}
+        {links.map((l, i) => (
+          <span key={l.href}>
+            {i > 0 && ", "}
+            <Link href={l.href} className="text-accent underline">
+              {l.label}
+            </Link>
+          </span>
+        ))}
         .
       </p>
     </main>

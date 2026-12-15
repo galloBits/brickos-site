@@ -1,5 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 
+// Stripe statuses that grant access: paid, or inside a free trial.
+export const ACCESS_STATUSES = ["active", "trialing"];
+
 export async function getEntitlement(agentSlug: string) {
   const supabase = await createClient();
   const {
@@ -14,7 +17,7 @@ export async function getEntitlement(agentSlug: string) {
     .select("id")
     .eq("user_id", user.id)
     .eq("plan_type", "full")
-    .eq("status", "active")
+    .in("status", ACCESS_STATUSES)
     .limit(1)
     .maybeSingle();
   if (fullOs) return { signedIn: true, entitled: true, userId: user.id };
@@ -24,7 +27,7 @@ export async function getEntitlement(agentSlug: string) {
     .from("subscription_agents")
     .select("subscription_id, subscriptions!inner(status)")
     .eq("agent_slug", agentSlug)
-    .eq("subscriptions.status", "active")
+    .in("subscriptions.status", ACCESS_STATUSES)
     .limit(1)
     .maybeSingle();
 

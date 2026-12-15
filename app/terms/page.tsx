@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = { title: "Terms of Service — BrickOS" };
+export const metadata: Metadata = { title: "Terms of Use — BrickOS" };
 
 export default function TermsPage() {
   return (
     <LegalPage
-      title="Terms of Service"
-      updated="October 2026"
+      title="Terms of Use"
+      updated="December 2026"
       intro="These Terms govern your use of BrickOS, operated by TheCoopDAO (“we”, “us”). By creating an account or using BrickOS you agree to them. If you don't agree, don't use the service."
+      links={[
+        { href: "/privacy", label: "Privacy Policy" },
+        { href: "/county-scraper/terms", label: "County Scraper Terms of Use" },
+      ]}
       sections={[
         {
           title: "The service",
@@ -28,6 +32,7 @@ export default function TermsPage() {
           body: [
             "Paid access is billed monthly in advance through Stripe. Current prices are shown on the pricing page: individual agents, bundles, and the Full BrickOS plan. Prices exclude any applicable taxes. We may change prices going forward, with notice before your next billing date.",
             "You can cancel at any time from the Manage Billing button on your dashboard. Cancellation takes effect at the end of your current billing period, and you keep access until then. We don't provide prorated refunds for partial months unless required by law. If you believe you were charged in error, email us and we'll review it promptly.",
+            "Some plans may come with a free trial. Unless you cancel before it ends, a trial becomes a paid monthly subscription and your card is charged the price shown at checkout. The County Scraper free search and free trial have extra conditions, set out in the County Scraper Terms of Use.",
             "If a payment fails, we may suspend access to paid agents until it is resolved.",
           ],
         },
@@ -36,6 +41,7 @@ export default function TermsPage() {
           body: [
             "Some agents use third-party AI models to draft or analyze text. AI output can be incomplete or wrong. It is a starting point, not a finished product: review everything before relying on or sending it.",
             "Nothing in BrickOS is legal, tax, accounting, investment, or lending advice. Document templates (letters of intent, leases, notices) are general-purpose and may not satisfy the requirements of your state or locality. Have a licensed professional review anything with legal or financial consequences, including title, loan, lease, tax, and securities matters.",
+            "The voice assistant on our site is also AI. It can make mistakes, and what it says doesn't change these Terms, our prices, or your subscription.",
             "Calculators produce estimates from the numbers you enter. We don't guarantee accuracy of results, market data, comps, valuations, or investment outcomes, and we don't guarantee that you will find, win, or profit from any deal.",
           ],
         },

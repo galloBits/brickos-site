@@ -2,19 +2,17 @@
 
 import { useRef, useState } from "react";
 import { downloadCsv } from "@/lib/csv";
-import { COVERAGE, NO_OWNER_DATA, SIGNALS, signalAvailable, type ParcelLead, type ParcelPage, type Signal } from "@/lib/parcel-coverage";
+import { NO_OWNER_DATA, type ParcelLead, type ParcelPage, type Signal } from "@/lib/parcel-coverage";
+import { CountyFields, mailingOf, propertyOf, signalLabel, useCountyChoice } from "./county-fields";
 import { ResultsTable } from "./csv-workbench";
 import type { Lead } from "./lead-actions";
-import { btnCls, Field, formatDate, ghostBtnCls, inputCls, money } from "./ui";
-
-const signalLabel = (id: Signal) => SIGNALS.find((x) => x.id === id)!.label;
+import { btnCls, formatDate, ghostBtnCls, money } from "./ui";
 
 type Search = { state: string; county: string; signal: Signal };
 
 export function CountyScraper() {
-  const [state, setState] = useState("FL");
-  const [countyName, setCountyName] = useState("Hillsborough");
-  const [signal, setSignal] = useState<Signal>("out_of_state");
+  const choice = useCountyChoice();
+  const { state, countyName, signal, usable } = choice;
   const [ran, setRan] = useState<Search | null>(null);
   const [rows, setRows] = useState<ParcelLead[]>([]);
   const [cursor, setCursor] = useState<number | null>(null);
@@ -22,10 +20,6 @@ export function CountyScraper() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inFlight = useRef(false);
-
-  const counties = COVERAGE[state].counties;
-  const county = counties.find((c) => c.name === countyName);
-  const usable = !!county && signalAvailable(county, signal);
 
   async function fetchPage(search: Search, from: number, existing: ParcelLead[]) {
     if (inFlight.current) return;
@@ -71,9 +65,6 @@ export function CountyScraper() {
     );
   }
 
-  const property = (r: ParcelLead) => [r.address || `Parcel ${r.parcelId}`, r.city].filter(Boolean).join(", ");
-  const mailing = (r: ParcelLead) => [r.mailAddress, r.mailCity, r.mailState].filter(Boolean).join(", ");
-
   return (
     <div className="space-y-6">
       <div className="text-sm text-white/60 max-w-[640px] space-y-2">
@@ -83,49 +74,7 @@ export function CountyScraper() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-4">
-        <Field label="STATE">
-          <select
-            value={state}
-            onChange={(e) => {
-              setState(e.target.value);
-              setCountyName(COVERAGE[e.target.value].counties[0].name);
-            }}
-            className={inputCls}
-          >
-            {Object.entries(COVERAGE).map(([code, c]) => (
-              <option key={code} value={code}>
-                {c.name} ({c.counties.length} {c.counties.length === 1 ? "county" : "counties"})
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label="COUNTY (TYPE TO SEARCH)">
-          <input list="county-options" value={countyName} onFocus={(e) => e.target.select()} onChange={(e) => setCountyName(e.target.value)} className={inputCls} />
-          <datalist id="county-options">
-            {counties.map((c) => (
-              <option key={c.name} value={c.name} />
-            ))}
-          </datalist>
-        </Field>
-        <Field label="LEAD TYPE">
-          <select value={signal} onChange={(e) => setSignal(e.target.value as Signal)} className={inputCls}>
-            {SIGNALS.map((x) => (
-              <option key={x.id} value={x.id} disabled={!!county && !signalAvailable(county, x.id)}>
-                {x.label}
-                {county && !signalAvailable(county, x.id) ? " (not published here)" : ""}
-              </option>
-            ))}
-          </select>
-        </Field>
-      </div>
-      <p className="font-mono text-[11px] text-white/50">
-        {!county
-          ? `Choose a supported ${COVERAGE[state].name} county from the list.`
-          : usable
-            ? SIGNALS.find((x) => x.id === signal)!.help
-            : `${county.name} County doesn't publish what "${signalLabel(signal)}" needs. Choose another lead type.`}
-      </p>
+      <CountyFields choice={choice} />
 
       <button onClick={search} disabled={busy || !usable} className={btnCls}>
         {busy ? "SEARCHING…" : "SEARCH COUNTY →"}
@@ -153,11 +102,11 @@ export function CountyScraper() {
           {rows.length > 0 && (
             <ResultsTable
               headers={["Owner", "Property", "Mailing address", "Signals", "Value", "Last sale / deed", "Land use"]}
-              rows={rows.map((r) => [r.owner, property(r), mailing(r), r.signals.map(signalLabel).join(", "), r.value ? money(r.value) : "", r.lastSale ? formatDate(r.lastSale) : "", r.landUse])}
+              rows={rows.map((r) => [r.owner, propertyOf(r), mailingOf(r), r.signals.map(signalLabel).join(", "), r.value ? money(r.value) : "", r.lastSale ? formatDate(r.lastSale) : "", r.landUse])}
               leads={rows.map((r): Lead => ({
                 name: r.owner,
-                property: property(r),
-                notes: `${r.signals.map(signalLabel).join(", ")}. ${ran.county} County, ${ran.state}, parcel ${r.parcelId}.${mailing(r) ? ` Mails to ${mailing(r)}.` : ""}`,
+                property: propertyOf(r),
+                notes: `${r.signals.map(signalLabel).join(", ")}. ${ran.county} County, ${ran.state}, parcel ${r.parcelId}.${mailingOf(r) ? ` Mails to ${mailingOf(r)}.` : ""}`,
               }))}
             />
           )}

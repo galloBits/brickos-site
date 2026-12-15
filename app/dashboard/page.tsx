@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { AGENTS, getAgent } from "@/lib/catalog";
+import { ACCESS_STATUSES } from "@/lib/entitlement";
 import { isAgentLive } from "@/lib/live-agents";
 import { ManageBilling } from "@/components/manage-billing";
 
@@ -22,12 +23,15 @@ export default async function DashboardPage() {
   const { data: profile } = await supabase.from("profiles").select("stripe_customer_id").eq("id", user.id).single();
   const hasBilling = !!profile?.stripe_customer_id;
 
+  // Canceled or unpaid subscriptions stay listed above but no longer unlock agents.
+  const current = (subscriptions ?? []).filter((s) => ACCESS_STATUSES.includes(s.status));
+
   const { data: subAgentRows } = await supabase
     .from("subscription_agents")
     .select("agent_slug, subscription_id")
-    .in("subscription_id", (subscriptions ?? []).map((s) => s.id));
+    .in("subscription_id", current.map((s) => s.id));
 
-  const hasFullOs = (subscriptions ?? []).some((s) => s.plan_type === "full" && s.status === "active");
+  const hasFullOs = current.some((s) => s.plan_type === "full");
   const entitledSlugs = hasFullOs
     ? AGENTS.map((a) => a.slug)
     : Array.from(new Set((subAgentRows ?? []).map((r) => r.agent_slug)));
@@ -54,10 +58,10 @@ export default async function DashboardPage() {
           {subscriptions?.map((s) => (
             <div key={s.id} className="border border-white/10 p-5 bg-white/[0.02]">
               <div className="font-mono text-[10px] tracking-widest opacity-50">{s.plan_type.toUpperCase()}</div>
-              <div className="mt-2 text-sm">Status: {s.status}</div>
-              {s.current_period_end && (
+              <div className="mt-2 text-sm">Status: {s.status === "trialing" ? "free trial" : s.status}</div>
+              {s.current_period_end && ACCESS_STATUSES.includes(s.status) && (
                 <div className={`mt-1 text-xs ${s.cancel_at_period_end ? "text-orange-400" : "text-white/50"}`}>
-                  {s.cancel_at_period_end ? "Cancels" : "Renews"} {new Date(s.current_period_end).toLocaleDateString("en-US")}
+                  {s.cancel_at_period_end ? "Cancels" : s.status === "trialing" ? "Trial ends and billing starts" : "Renews"} {new Date(s.current_period_end).toLocaleDateString("en-US")}
                 </div>
               )}
             </div>

@@ -3,6 +3,7 @@ import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
 import { getPaymentProvider, type PlanType } from "@/lib/payments";
 import { packList } from "@/lib/payments/metadata";
 import { isAgentLive } from "@/lib/live-agents";
+import { freeSearchAccess, locationProblem, TRIAL_DAYS } from "@/lib/free-search";
 
 export async function POST(request: Request) {
   // Safety valve: with a live Stripe key, real cards are charged. Refuse to
@@ -27,6 +28,29 @@ export async function POST(request: Request) {
 
   const admin = createServiceRoleClient();
   const origin = request.headers.get("origin") ?? process.env.NEXT_PUBLIC_SITE_URL;
+
+  // The free trial: County Scraper only, outside the covered states, new customers only.
+  const trial = body.trial === true;
+  if (trial) {
+    if (planType !== "agent" || !Array.isArray(body.agentSlugs) || body.agentSlugs.length !== 1 || body.agentSlugs[0] !== "county-scraper") {
+      return NextResponse.json({ error: "The free trial is only for County Scraper." }, { status: 400 });
+    }
+    const problem = freeSearchAccess(request.headers).allowed
+      ? locationProblem(body.location)
+      : "The free trial is only for visitors outside the states we cover. Choose a plan to continue.";
+    if (problem) return NextResponse.json({ error: problem }, { status: 403 });
+    const { count, error } = await admin
+      .from("subscriptions")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id);
+    if (error) return NextResponse.json({ error: "Couldn't start the trial. Please try again." }, { status: 500 });
+    if (count) {
+      return NextResponse.json(
+        { error: "The free trial is for new customers, and this account has already had a subscription or trial. Choose a plan to continue." },
+        { status: 403 },
+      );
+    }
+  }
 
   let priceRefs: string[] = [];
   const metadata: Record<string, string> = { supabaseUserId: user.id, planType };
@@ -81,7 +105,8 @@ export async function POST(request: Request) {
     planType,
     priceRefs,
     successUrl: `${origin}/dashboard?checkout=success`,
-    cancelUrl: `${origin}/pricing?checkout=cancelled`,
+    cancelUrl: trial ? `${origin}/county-scraper?trial=1#free-search` : `${origin}/pricing?checkout=cancelled`,
+    trialDays: trial ? TRIAL_DAYS : undefined,
     metadata,
   });
 

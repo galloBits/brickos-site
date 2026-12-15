@@ -7,8 +7,12 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="October 2026"
+      updated="December 2026"
       intro="This policy explains what information BrickOS, operated by TheCoopDAO, collects, how it's used, and who it's shared with. We don't sell your personal information."
+      links={[
+        { href: "/terms", label: "Terms of Use" },
+        { href: "/county-scraper/privacy", label: "County Scraper Privacy Policy" },
+      ]}
       sections={[
         {
           title: "What we collect",
@@ -16,7 +20,8 @@ export default function PrivacyPage() {
             "Account information: your name, email address, and password (stored as a salted hash by our authentication provider; we never see your password).",
             "Content you enter: the leads, leases, tenants, vendors, work orders, inspections, investor and commitment details, files you upload for analysis, and text you give to AI agents. This may include other people's names, emails, phone numbers, and addresses, which you're responsible for having the right to use.",
             "Billing information: payments are handled by Stripe. We receive your Stripe customer ID, plan, subscription status, and billing dates. We never receive or store your full card number.",
-            "Usage and technical data: standard server logs, such as IP address, browser type, pages requested, and errors, used to run and secure the service.",
+            "Usage and technical data: standard server logs, such as IP address, browser type, pages requested, and errors, used to run and secure the service. Some public features, such as the voice assistant and contact form, also keep a record of your IP address and the time you used them to prevent abuse. We also use your IP address to estimate your state or country, and to limit repeat use, when deciding who can use the free County Scraper search and trial. Those also ask your permission to read your device's location, which we use once to check your state and do not store.",
+            "Messages and voice: if you leave us a message, we keep your name, email address, message, and IP address so we can reply. If you use the voice assistant, your browser asks for microphone access and your conversation is sent to xAI, which runs the assistant. We don't save recordings or transcripts of it ourselves.",
           ],
         },
         {
@@ -28,8 +33,8 @@ export default function PrivacyPage() {
         {
           title: "Who we share it with",
           body: [
-            "We use a small number of service providers to operate BrickOS, and they process data on our behalf: Supabase (database and authentication), Vercel (hosting), Stripe (payments), Resend (email delivery), and Anthropic (the AI model behind AI agents).",
-            "When you run an AI agent, the text you enter into that agent is sent to Anthropic to generate the response. Anthropic's commercial terms govern their handling of that data. Don't enter information into an AI agent that you aren't comfortable sending to a processor.",
+            "We use a small number of service providers to operate BrickOS, and they process data on our behalf: Supabase (database and authentication), Vercel (hosting), Stripe (payments), Resend (email delivery), Anthropic (the AI model behind AI agents), and xAI (the voice assistant).",
+            "When you run an AI agent, the text you enter into that agent is sent to Anthropic to generate the response. Anthropic's commercial terms govern their handling of that data. When you use the voice assistant, xAI receives your audio under its own terms. Don't enter information into an AI agent that you aren't comfortable sending to a processor.",
             "We may disclose information if required by law or to protect the rights and safety of our users or the service. If BrickOS is acquired or merges, information may transfer as part of that transaction, and we'd notify you.",
           ],
         },

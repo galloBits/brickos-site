@@ -33,7 +33,7 @@ export const stripeProvider: PaymentProvider = {
       success_url: req.successUrl,
       cancel_url: req.cancelUrl,
       metadata: req.metadata,
-      subscription_data: { metadata: req.metadata },
+      subscription_data: { metadata: req.metadata, trial_period_days: req.trialDays },
     });
 
     if (!session.url) {

@@ -83,6 +83,18 @@ export function renewalReminderEmail(daysLeft: number) {
   };
 }
 
+export function trialEndingEmail(endsOn: string, price: string, dashboardUrl: string) {
+  const p = (text: string) => `<p style="margin:0 0 16px;color:#27272a;font-size:15px;line-height:1.6">${text}</p>`;
+  return {
+    subject: `Your County Scraper trial ends ${endsOn}`,
+    html: wrapEmail(
+      p(`Your free trial of County Scraper ends on ${endsOn}. After that, your card will be charged ${price} a month until you cancel.`) +
+        p("If you want to keep it, there's nothing to do. If not, cancel from the Manage Billing button on your dashboard before then and you won't be charged.") +
+        `<p style="margin:24px 0 4px">${button("Open your dashboard →", dashboardUrl)}</p>`,
+    ),
+  };
+}
+
 export type FollowUpStep = "day1" | "day3" | "day7" | "day14";
 
 export function followUpEmail(

@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
+import { FreeCountySearch } from "@/components/free-county-search";
+import { TrialOffer } from "@/components/trial-offer";
 import { PlanButton } from "@/components/plan-button";
 import { AGENT_MONTHLY_PRICE_CENTS, AGENTS, FULL_OS_MONTHLY_PRICE_CENTS, getBundle } from "@/lib/catalog";
 import { getEntitlement } from "@/lib/entitlement";
+import { FREE_ROWS, freeSearchAccess, freeSearchUsed, TRIAL_DAYS } from "@/lib/free-search";
 import { LIVE_AGENT_SLUGS, splitByLive } from "@/lib/live-agents";
 import { COVERAGE, COUNTY_COUNT, NO_OWNER_DATA, SIGNALS } from "@/lib/parcel-coverage";
+import { clientIp } from "@/lib/rate-limit";
 
 const STATES = Object.values(COVERAGE);
+const names = STATES.map((s) => s.name);
+const STATE_LIST = `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 const RETURN_TO = "/county-scraper#plans";
 
 export const metadata: Metadata = {
@@ -41,6 +48,10 @@ const FAQ = [
     "Not always. Some counties don't publish mailing addresses or sale dates. The tool shows which lead types each county supports.",
   ],
   [
+    "Who can use the free search and free trial?",
+    `Visitors located outside ${STATE_LIST}. If you're in one of those states, you need a paid plan. After the free search you can start a ${TRIAL_DAYS}-day free trial, which becomes a paid subscription unless you cancel. We check both your internet connection and your device's location. We don't save your device's location.`,
+  ],
+  [
     "Can I cancel?",
     "Yes, at any time from your dashboard. You keep access until the end of the billing period you've paid for.",
   ],
@@ -51,8 +62,18 @@ const sectionCls = "mx-auto max-w-[1280px] px-6 md:px-10 py-16 border-b border-w
 const primaryCls =
   "inline-flex px-7 py-3.5 text-black font-bold font-mono text-xs tracking-widest bg-accent hover:brightness-110 transition";
 
-export default async function CountyScraperLanding() {
+export default async function CountyScraperLanding({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { signedIn, entitled } = await getEntitlement("county-scraper");
+  const requestHeaders = await headers();
+  const free = freeSearchAccess(requestHeaders);
+  // ?trial=1 marks someone coming back from signup, perhaps on another connection.
+  const searchUsed =
+    free.allowed && !entitled && ((await searchParams).trial === "1" || (await freeSearchUsed(clientIp({ headers: requestHeaders }))));
+  const trialOffer = <TrialOffer signedIn={signedIn} days={TRIAL_DAYS} price={dollars(AGENT_MONTHLY_PRICE_CENTS)} />;
   const bundle = getBundle("sourcing")!;
   const { live, comingSoon } = splitByLive(bundle.agents);
   const buttonProps = { signedIn, returnTo: RETURN_TO };
@@ -111,11 +132,47 @@ export default async function CountyScraperLanding() {
               <a href="#plans" className={primaryCls}>
                 SEE PLANS →
               </a>
+              {free.allowed && (
+                <a
+                  href="#free-search"
+                  className="inline-flex px-7 py-3.5 border border-accent text-accent font-mono text-xs tracking-widest hover:bg-accent hover:text-black transition"
+                >
+                  {searchUsed ? `START ${TRIAL_DAYS}-DAY TRIAL` : "TRY A FREE SEARCH"}
+                </a>
+              )}
               <span className="text-sm text-white/60">{dollars(AGENT_MONTHLY_PRICE_CENTS)}/mo, cancel anytime</span>
             </>
           )}
         </div>
       </section>
+
+      {!entitled && (
+        <section id="free-search" className={`${sectionCls} scroll-mt-16`}>
+          <h2 className={headingCls}>{searchUsed ? "Start your free trial" : free.allowed ? "Try one search free" : "Who gets a free search"}</h2>
+          <div className="text-white/70 max-w-[680px] space-y-3 mb-8">
+            <p>
+              County Scraper is built for people working in {STATE_LIST}. If you&apos;re in one of those states, you need a
+              subscription to search.
+            </p>
+            <p>
+              If you&apos;re anywhere else, you get one free search of any county we cover, so you can see if it fits before
+              you pay. You&apos;ll need to share your device&apos;s location to confirm where you are. The search shows up to {FREE_ROWS} owners, with no account or card needed. After that, you can start a {TRIAL_DAYS}-day free trial.
+            </p>
+          </div>
+          {free.allowed ? (
+            searchUsed ? trialOffer : <FreeCountySearch trialOffer={trialOffer} />
+          ) : (
+            <p className="max-w-[680px]">
+              {free.stateName
+                ? `You appear to be in ${free.stateName}, so the free search isn't available to you.`
+                : "We couldn't tell where you are, so the free search isn't available to you right now."}{" "}
+              <a href="#plans" className="text-accent underline">
+                See plans
+              </a>
+            </p>
+          )}
+        </section>
+      )}
 
       <section className={sectionCls}>
         <h2 className={headingCls}>What you can search for</h2>
@@ -228,6 +285,16 @@ export default async function CountyScraperLanding() {
             </div>
           ))}
         </dl>
+        <p className="mt-10 text-sm text-white/60">
+          County Scraper{" "}
+          <Link href="/county-scraper/terms" className="text-accent underline">
+            Terms of Use
+          </Link>{" "}
+          and{" "}
+          <Link href="/county-scraper/privacy" className="text-accent underline">
+            Privacy Policy
+          </Link>
+        </p>
       </section>
     </main>
   );

@@ -15,6 +15,7 @@ export type CheckoutRequest = {
   priceRefs: string[];
   successUrl: string;
   cancelUrl: string;
+  trialDays?: number; // free days before the first charge
   metadata: Record<string, string>;
 };
 

@@ -116,7 +116,7 @@ function SignupForm() {
         <p className="text-xs text-white/50">
           By creating an account you agree to our{" "}
           <a href="/terms" className="text-accent underline">
-            Terms of Service
+            Terms of Use
           </a>{" "}
           and{" "}
           <a href="/privacy" className="text-accent underline">
