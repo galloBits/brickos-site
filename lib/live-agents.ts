@@ -23,6 +23,7 @@ export const LIVE_AGENT_SLUGS = new Set([
   "inspection-logger",
   "turnover-coordinator",
   // Off-Market Sourcing
+  "county-scraper",
   "absentee-mapper",
   "tax-delinquent-hunter",
   "portfolio-stalker",

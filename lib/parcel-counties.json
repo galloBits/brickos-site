@@ -1,0 +1,914 @@
+{
+ "CO": [
+  {
+   "name": "Adams",
+   "parcels": 188475,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Arapahoe",
+   "parcels": 231438,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Archuleta",
+   "parcels": 17892,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Boulder",
+   "parcels": 144551,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Broomfield",
+   "parcels": 27476,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Clear Creek",
+   "parcels": 26844,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Custer",
+   "parcels": 9489,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Denver",
+   "parcels": 240257,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Dolores",
+   "parcels": 4513,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Douglas",
+   "parcels": 164818,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Eagle",
+   "parcels": 25062,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Elbert",
+   "parcels": 17710,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Garfield",
+   "parcels": 28676,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Gilpin",
+   "parcels": 7724,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Grand",
+   "parcels": 28955,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Gunnison",
+   "parcels": 21291,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Hinsdale",
+   "parcels": 2909,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Huerfano",
+   "parcels": 18042,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Jefferson",
+   "parcels": 258817,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "La Plata",
+   "parcels": 35635,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Lake",
+   "parcels": 9904,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Larimer",
+   "parcels": 180961,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Logan",
+   "parcels": 12139,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Mesa",
+   "parcels": 78984,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Moffat",
+   "parcels": 10541,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Montezuma",
+   "parcels": 15476,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Morgan",
+   "parcels": 15956,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Ouray",
+   "parcels": 8406,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Park",
+   "parcels": 43241,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Pitkin",
+   "parcels": 19146,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Pueblo",
+   "parcels": 101146,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Rio Blanco",
+   "parcels": 5103,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Rio Grande",
+   "parcels": 13171,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Routt",
+   "parcels": 25414,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Saguache",
+   "parcels": 14388,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "San Juan",
+   "parcels": 2781,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "San Miguel",
+   "parcels": 10732,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Sedgwick",
+   "parcels": 3160,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Teller",
+   "parcels": 31494,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Weld",
+   "parcels": 163491,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Yuma",
+   "parcels": 11862,
+   "mail": true,
+   "sale": false
+  }
+ ],
+ "NC": [
+  {
+   "name": "Alamance",
+   "parcels": 79916,
+   "mail": false,
+   "sale": true
+  },
+  {
+   "name": "Alexander",
+   "parcels": 25265,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Alleghany",
+   "parcels": 14811,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Anson",
+   "parcels": 19127,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Ashe",
+   "parcels": 38844,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Avery",
+   "parcels": 24617,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Beaufort",
+   "parcels": 46401,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Bertie",
+   "parcels": 18788,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Bladen",
+   "parcels": 34161,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Brunswick",
+   "parcels": 151753,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Buncombe",
+   "parcels": 134741,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Burke",
+   "parcels": 59374,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Cabarrus",
+   "parcels": 107657,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Caldwell",
+   "parcels": 52779,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Camden",
+   "parcels": 7955,
+   "mail": false,
+   "sale": true
+  },
+  {
+   "name": "Carteret",
+   "parcels": 64301,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Caswell",
+   "parcels": 17039,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Catawba",
+   "parcels": 93505,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Chatham",
+   "parcels": 49616,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Cherokee",
+   "parcels": 35669,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Chowan",
+   "parcels": 25690,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Clay",
+   "parcels": 17025,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Cleveland",
+   "parcels": 59964,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Columbus",
+   "parcels": 51709,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Craven",
+   "parcels": 60044,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Cumberland",
+   "parcels": 140513,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Currituck",
+   "parcels": 27900,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Dare",
+   "parcels": 40483,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Davidson",
+   "parcels": 98799,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Davie",
+   "parcels": 26424,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Duplin",
+   "parcels": 43776,
+   "mail": false,
+   "sale": true
+  },
+  {
+   "name": "Durham",
+   "parcels": 133909,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Edgecombe",
+   "parcels": 31591,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Forsyth",
+   "parcels": 166755,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Franklin",
+   "parcels": 48732,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Gaston",
+   "parcels": 117252,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Gates",
+   "parcels": 8014,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Graham",
+   "parcels": 9840,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Granville",
+   "parcels": 34952,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Greene",
+   "parcels": 12830,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Guilford",
+   "parcels": 222443,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Halifax",
+   "parcels": 39403,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Harnett",
+   "parcels": 84508,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Haywood",
+   "parcels": 53202,
+   "mail": false,
+   "sale": true
+  },
+  {
+   "name": "Henderson",
+   "parcels": 75373,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Hertford",
+   "parcels": 16115,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Hyde",
+   "parcels": 7698,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Iredell",
+   "parcels": 109254,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Jackson",
+   "parcels": 41375,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Johnston",
+   "parcels": 125583,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Jones",
+   "parcels": 9521,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Lee",
+   "parcels": 35541,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Lenoir",
+   "parcels": 36474,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Lincoln",
+   "parcels": 57148,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Macon",
+   "parcels": 44698,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Madison",
+   "parcels": 21381,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Martin",
+   "parcels": 17415,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "McDowell",
+   "parcels": 33449,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Mecklenburg",
+   "parcels": 442290,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Mitchell",
+   "parcels": 17671,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Montgomery",
+   "parcels": 30283,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Moore",
+   "parcels": 76657,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Nash",
+   "parcels": 55717,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "New Hanover",
+   "parcels": 103489,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Northampton",
+   "parcels": 20504,
+   "mail": false,
+   "sale": true
+  },
+  {
+   "name": "Onslow",
+   "parcels": 95297,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Orange",
+   "parcels": 59366,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Pamlico",
+   "parcels": 17107,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Pasquotank",
+   "parcels": 22788,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Pender",
+   "parcels": 55229,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Perquimans",
+   "parcels": 15071,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Person",
+   "parcels": 28272,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Pitt",
+   "parcels": 81390,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Polk",
+   "parcels": 18211,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Randolph",
+   "parcels": 81104,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Richmond",
+   "parcels": 32625,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Robeson",
+   "parcels": 80391,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Rockingham",
+   "parcels": 56446,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Rowan",
+   "parcels": 83292,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Rutherford",
+   "parcels": 57678,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Sampson",
+   "parcels": 50538,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Scotland",
+   "parcels": 21992,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Stanly",
+   "parcels": 44171,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Stokes",
+   "parcels": 31982,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Surry",
+   "parcels": 44417,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Swain",
+   "parcels": 12669,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Transylvania",
+   "parcels": 31755,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Tyrrell",
+   "parcels": 4368,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Union",
+   "parcels": 117539,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Vance",
+   "parcels": 26547,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Wake",
+   "parcels": 435379,
+   "mail": false,
+   "sale": true
+  },
+  {
+   "name": "Warren",
+   "parcels": 23477,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Washington",
+   "parcels": 12630,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Watauga",
+   "parcels": 47388,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Wayne",
+   "parcels": 70711,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Wilkes",
+   "parcels": 52847,
+   "mail": true,
+   "sale": true
+  },
+  {
+   "name": "Wilson",
+   "parcels": 43308,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Yadkin",
+   "parcels": 28320,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Yancey",
+   "parcels": 17378,
+   "mail": false,
+   "sale": false
+  }
+ ],
+ "ID": [
+  {
+   "name": "Bear Lake",
+   "parcels": 12420,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Boise",
+   "parcels": 12147,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Camas",
+   "parcels": 4617,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Gooding",
+   "parcels": 10101,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Jerome",
+   "parcels": 17615,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Minidoka",
+   "parcels": 13153,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Nez Perce",
+   "parcels": 25792,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Oneida",
+   "parcels": 10605,
+   "mail": false,
+   "sale": false
+  },
+  {
+   "name": "Teton",
+   "parcels": 15552,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Valley",
+   "parcels": 26024,
+   "mail": true,
+   "sale": false
+  },
+  {
+   "name": "Washington",
+   "parcels": 10996,
+   "mail": true,
+   "sale": false
+  }
+ ]
+}

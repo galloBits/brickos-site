@@ -35,6 +35,7 @@ import {
   PreForeclosureRadar,
   TaxDelinquentHunter,
 } from "@/components/agents/sourcing-agents";
+import { CountyScraper } from "@/components/agents/county-scraper";
 import { ClaudeAgent } from "@/components/agents/claude-agent";
 import { ChecklistAgent } from "@/components/agents/checklist-agent";
 import { clientPropsFor } from "@/lib/claude-agents";
@@ -49,6 +50,7 @@ const AGENT_TOOLS: Record<string, React.ComponentType> = {
   "1031-coordinator": Exchange1031,
   "follow-up-clock": FollowUpClock,
   "fundraising-tracker": FundraisingTracker,
+  "county-scraper": CountyScraper,
   "absentee-mapper": AbsenteeMapper,
   "tax-delinquent-hunter": TaxDelinquentHunter,
   "portfolio-stalker": PortfolioStalker,

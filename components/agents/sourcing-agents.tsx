@@ -7,7 +7,7 @@ import { SendLeadsButton, type Lead } from "./lead-actions";
 import { ghostBtnCls, inputCls, money } from "./ui";
 
 const LIST_SOURCE_NOTE =
-  "Most county assessor and treasurer offices sell or publish these lists as CSV or Excel downloads; save as CSV and upload here. This tool doesn't pull data from county websites for you.";
+  "Most county assessor and treasurer offices sell or publish these lists as CSV or Excel downloads; save as CSV and upload here. County Scraper can also export a list for supported counties.";
 
 // ------------------------------------------------------------ Absentee Mapper
 
