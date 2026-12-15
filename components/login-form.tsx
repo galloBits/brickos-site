@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { safeNext } from "@/lib/safe-next";
 
 export function LoginForm() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const next = safeNext(useSearchParams().get("next"));
   const supabase = createClient();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,7 +26,8 @@ export function LoginForm() {
       setError(error.message);
       return;
     }
-    router.push(searchParams.get("next") ?? "/dashboard");
+    router.push(next);
+    router.refresh();
   }
 
   return (
@@ -63,7 +65,7 @@ export function LoginForm() {
       </form>
       <p className="mt-6 text-sm text-white/60">
         New here?{" "}
-        <a href="/signup" className="text-accent underline">
+        <a href={`/signup?next=${encodeURIComponent(next)}`} className="text-accent underline">
           Create an account
         </a>
       </p>

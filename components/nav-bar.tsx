@@ -22,6 +22,9 @@ export async function NavBar() {
           <Link href="/#agents" className="opacity-70 hover:opacity-100 transition">
             Agents
           </Link>
+          <Link href="/county-scraper" className="opacity-70 hover:opacity-100 transition">
+            County Scraper
+          </Link>
           <Link href="/pricing" className="opacity-70 hover:opacity-100 transition">
             Pricing
           </Link>

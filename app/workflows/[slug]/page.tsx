@@ -142,10 +142,10 @@ export default async function WorkflowPage({
             {signedIn ? "You don't have this agent yet." : "Sign in or create an account to install this agent."}
           </p>
           <Link
-            href={signedIn ? "/pricing" : "/signup"}
+            href={agent.slug === "county-scraper" ? "/county-scraper#plans" : signedIn ? "/pricing" : "/signup"}
             className="inline-flex px-6 py-3 font-mono text-xs tracking-widest text-black font-bold bg-accent hover:brightness-110 transition"
           >
-            {signedIn ? "GET THIS AGENT →" : "CREATE ACCOUNT →"}
+            {agent.slug === "county-scraper" ? "SEE PLANS →" : signedIn ? "GET THIS AGENT →" : "CREATE ACCOUNT →"}
           </Link>
         </div>
       )}

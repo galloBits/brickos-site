@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BUNDLES, TOTAL_AGENT_COUNT, AGENT_MONTHLY_PRICE_CENTS, FULL_OS_MONTHLY_PRICE_CENTS } from "@/lib/catalog";
 import { createClient } from "@/lib/supabase/server";
 import { isAgentLive, LIVE_AGENT_SLUGS } from "@/lib/live-agents";
+import { COUNTY_COUNT, COVERAGE } from "@/lib/parcel-coverage";
 
 function dollars(cents: number) {
   return `$${(cents / 100).toLocaleString("en-US")}`;
@@ -41,6 +42,24 @@ export default async function HomePage() {
             VIEW {TOTAL_AGENT_COUNT} AGENTS
           </Link>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-[1280px] px-6 md:px-10 py-14 border-b border-white/[0.06] flex flex-wrap items-center justify-between gap-8">
+        <div className="max-w-[620px]">
+          <h2 className="font-serif text-[28px] md:text-[36px] leading-tight">
+            County Scraper: owner lists from public records
+          </h2>
+          <p className="mt-3 text-white/70">
+            Pick one of {COUNTY_COUNT} counties in {Object.keys(COVERAGE).length} states and list out-of-state owners,
+            estates, long holds and more. {dollars(AGENT_MONTHLY_PRICE_CENTS)}/mo on its own.
+          </p>
+        </div>
+        <Link
+          href="/county-scraper"
+          className="px-7 py-3.5 border border-accent text-accent font-mono text-xs tracking-widest hover:bg-accent hover:text-black transition"
+        >
+          SEE COUNTY SCRAPER →
+        </Link>
       </section>
 
       <section id="agents" className="mx-auto max-w-[1280px] px-6 md:px-10 py-20 border-b border-white/[0.06]">

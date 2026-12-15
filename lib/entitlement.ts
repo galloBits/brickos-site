@@ -7,12 +7,15 @@ export async function getEntitlement(agentSlug: string) {
   } = await supabase.auth.getUser();
   if (!user) return { signedIn: false, entitled: false, userId: null as string | null };
 
+  // limit(1): someone can hold two active subscriptions covering the same agent,
+  // and maybeSingle() alone errors on two rows, which would lock them out.
   const { data: fullOs } = await supabase
     .from("subscriptions")
     .select("id")
     .eq("user_id", user.id)
     .eq("plan_type", "full")
     .eq("status", "active")
+    .limit(1)
     .maybeSingle();
   if (fullOs) return { signedIn: true, entitled: true, userId: user.id };
 
@@ -22,6 +25,7 @@ export async function getEntitlement(agentSlug: string) {
     .select("subscription_id, subscriptions!inner(status)")
     .eq("agent_slug", agentSlug)
     .eq("subscriptions.status", "active")
+    .limit(1)
     .maybeSingle();
 
   return { signedIn: true, entitled: !!direct, userId: user.id };

@@ -54,6 +54,8 @@ export const COVERAGE: Record<string, { name: string; counties: County[] }> = {
   },
 };
 
+export const COUNTY_COUNT = Object.values(COVERAGE).reduce((n, s) => n + s.counties.length, 0);
+
 // Parcels are public in these states, but we found no official layer with owner names.
 export const NO_OWNER_DATA = ["California", "Nevada", "Oregon", "Utah", "Virginia", "Washington"];
 
